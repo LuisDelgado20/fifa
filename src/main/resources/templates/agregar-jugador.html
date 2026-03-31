@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Jugador</title>
+</head>
+<body>
+<h1>Nuevo Jugador</h1>
+<form th:action="@{/jugadores/guardar}" th:object="${jugador}" method="POST">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" placeholder="Ej. Messi" required>
+    <br><br>
+
+    <label>Posición:</label>
+    <input type="text" th:field="*{posicion}" placeholder="Ej. Delantero" required>
+    <br><br>
+
+    <label>Número:</label>
+    <input type="number" th:field="*{numero}" placeholder="Ej. 10" required>
+    <br><br>
+
+    <button type="submit">Guardar Jugador</button>
+    <a th:href="@{/jugadores}">Cancelar</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar Jugador</title>
+</head>
+<body>
+<h1>Modificar Jugador</h1>
+<form th:action="@{/jugadores/guardar}" th:object="${jugador}" method="POST">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+    <br>
+    <label>Posición:</label>
+    <input type="text" th:field="*{posicion}" required>
+    <br>
+    <label>Número:</label>
+    <input type="number" th:field="*{numero}" required>
+    <br>
+    <button type="submit">Actualizar Datos</button>
+    <a th:href="@{/jugadores}">Regresar</a>
+</form>
+</body>
+</html>

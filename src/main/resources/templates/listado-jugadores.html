@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Jugadores</title>
+</head>
+<body>
+<h1> Listado de Jugadores</h1>
+<a th:href="@{/}">Regresar</a>
+<a th:href="@{/jugadores/nuevo}"> Agregar jugadores</a>
+<br>
+<br>
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>nombre</th>
+        <th>Posicion</th>
+        <th>Numero</th>
+        <th>Acciones</th>
+    </tr>
+    <tbody>
+    <tr th:each="jugador:${jugadores}">
+        <td th:text ="${jugador.id}"></td>
+        <td th:text ="${jugador.nombre}"></td>
+        <td th:text ="${jugador.posicion}"></td>
+        <td th:text="${jugador.numero}"></td>
+        <td>
+            <a th:href="@{'/jugadores/actualizar/' + ${jugador.id}}"> Actualizar</a> |
+            <a th:href="@{'/jugadores/eliminar/'+ ${jugador.id}}"> Eliminar </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
